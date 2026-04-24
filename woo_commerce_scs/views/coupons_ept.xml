@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_loyalty_card_form_woo_inherit" model="ir.ui.view">
+        <field name="name">loyalty.card.form.woo.inherit</field>
+        <field name="model">loyalty.card</field>
+        <field name="inherit_id" ref="loyalty.loyalty_card_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="WooCommerce" invisible="not woo_instance_id">
+                    <group>
+                        <field name="woo_coupon_id" string="WooCommerce ID" readonly="1"/>
+                        <field name="woo_instance_id" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="exported_in_woo" readonly="1"/>
+                        <field name="use_count" string="Woo Usage Count" readonly="1"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_loyalty_card_tree_woo_inherit" model="ir.ui.view">
+        <field name="name">loyalty.card.tree.woo.inherit</field>
+        <field name="model">loyalty.card</field>
+        <field name="inherit_id" ref="loyalty.loyalty_card_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="program_id" position="after">
+                <field name="woo_coupon_id" string="WooCommerce ID" optional="show"/>
+                <field name="woo_instance_id" optional="show"/>
+                <field name="use_count" string="Woo Usage Count" optional="show"/>
+                <field name="exported_in_woo" widget="boolean_toggle" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_loyalty_card_search_woo_inherit" model="ir.ui.view">
+        <field name="name">loyalty.card.search.woo.inherit</field>
+        <field name="model">loyalty.card</field>
+        <field name="inherit_id" ref="loyalty.loyalty_card_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="woo_coupon_id"/>
+                <field name="woo_instance_id"/>
+                <separator/>
+                <filter string="Exported In Woo" name="exported_in_woo" domain="[('exported_in_woo', '=', True)]"/>
+                <filter string="Not Exported In Woo" name="not_exported_in_woo" domain="[('exported_in_woo', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Woo Instance" name="group_woo_instance" context="{'group_by':'woo_instance_id'}"/>
+                    <filter string="Exported" name="group_exported_in_woo" context="{'group_by':'exported_in_woo'}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

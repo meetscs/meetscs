@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_category_woo_form_view" model="ir.ui.view">
+        <field name="name">product.category.woo.form</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="woo_category_sync_status" widget="badge"
+                       decoration-success="woo_category_sync_status == 'synced'"
+                       decoration-warning="woo_category_sync_status == 'prepared'"
+                       decoration-info="woo_category_sync_status == 'not_synced'"/>
+                <field name="woo_categ_id_display" readonly="1"/>
+                <field name="woo_display"/>
+                <field name="woo_slug"/>
+                <field name="woo_description"/>
+                <field name="woo_image" widget="image" class="oe_avatar"/>
+            </xpath>
+            <xpath expr="//form/sheet" position="after">
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_category_woo_list_view" model="ir.ui.view">
+        <field name="name">product.category.woo.list</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_list_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='display_name']" position="after">
+                <field name="woo_category_sync_status" widget="badge" optional="show"
+                       decoration-success="woo_category_sync_status == 'synced'"
+                       decoration-warning="woo_category_sync_status == 'prepared'"
+                       decoration-info="woo_category_sync_status == 'not_synced'"/>
+                <field name="woo_categ_id_display" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_category_woo_search_view" model="ir.ui.view">
+        <field name="name">product.category.woo.search</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="woo_category_sync_status"/>
+                <field name="woo_categ_id_display"/>
+                <filter name="woo_category_synced" string="Woo Synced"
+                        domain="[('woo_category_sync_status', '=', 'synced')]"/>
+                <filter name="woo_category_prepared" string="Woo Prepared"
+                        domain="[('woo_category_sync_status', '=', 'prepared')]"/>
+                <filter name="woo_category_not_synced" string="Woo Not Synced"
+                        domain="[('woo_category_sync_status', '=', 'not_synced')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_woo_category_sync_status" string="Woo Sync Status"
+                            context="{'group_by': 'woo_category_sync_status'}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_server_product_category_woo_export" model="ir.actions.server">
+        <field name="name">Woo Export Category</field>
+        <field name="model_id" ref="product.model_product_category"/>
+        <field name="binding_model_id" ref="product.model_product_category"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">records.action_woo_export_categories()</field>
+    </record>
+
+    <record id="action_server_product_category_woo_update" model="ir.actions.server">
+        <field name="name">Woo Update Category</field>
+        <field name="model_id" ref="product.model_product_category"/>
+        <field name="binding_model_id" ref="product.model_product_category"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">records.action_woo_update_categories()</field>
+    </record>
+
+    <record id="product_woo_categs_form_view_ept" model="ir.ui.view">
+        <field name="name">WooCommerce categs</field>
+        <field name="model">woo.product.categ.ept</field>
+        <field name="arch" type="xml">
+            <form string="WooCommerce Categories">
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar oe_left" nolabel="1"/>
+                    <div class="oe_title" style="width: 390px;">
+                        <h1>
+                            <field name="name" class="oe_inline"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="woo_instance_id" domain="[('active','=',True)]"/>
+                            <field name="parent_id" domain="[('woo_instance_id','=',woo_instance_id)]"/>
+                        </group>
+                        <group>
+                            <field name="display"/>
+                            <field name="slug"/>
+                            <field name="woo_categ_id" string="WooCommerce Category Id"/>
+                            <field name="exported_in_woo" string="Exported In WooCommerce"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="product_woo_categs_tree_view_ept" model="ir.ui.view">
+        <field name="name">woo categs</field>
+        <field name="model">woo.product.categ.ept</field>
+        <field name="arch" type="xml">
+            <tree sample="1">
+                <field name="name"/>
+                <field name="slug"/>
+                <field name="parent_id"/>
+                <field name="woo_instance_id"/>
+                <field name="exported_in_woo" string="Exported In WooCommerce"/>
+                <field name="woo_categ_id" string="WooCommerce Category Id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="product_woo_categs_search_view_ept" model="ir.ui.view">
+        <field name="name">Woo Categ Search View</field>
+        <field name="model">woo.product.categ.ept</field>
+        <field name="type">search</field>
+        <field name="arch" type="xml">
+            <search string="Woo Category">
+                <field name="name"/>
+                <field name="woo_categ_id"/>
+                <filter name="exported_in_woo" string="Exported In Woo" icon="terp-accessories-archiver"
+                        domain="[('exported_in_woo','=',True)]"/>
+                <filter name="not_exported_in_woo" string="Not Exported In Woo" icon="terp-accessories-archiver"
+                        domain="[('exported_in_woo','=',False)]"/>
+                <group expand="0" string="Group By...">
+                    <filter name="instance" string="Instance" icon="terp-personal"
+                            context="{'group_by':'woo_instance_id'}"/>
+                    <filter name="display" string="Display" icon="terp-personal" context="{'group_by':'display'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo>

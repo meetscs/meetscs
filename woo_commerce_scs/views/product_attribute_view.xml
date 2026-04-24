@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_attribute_woo_tree_view" model="ir.ui.view">
+        <field name="name">product.attribute.woo.tree</field>
+        <field name="model">product.attribute</field>
+        <field name="inherit_id" ref="product.attribute_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="woo_attribute_sync_status" widget="badge" optional="show"
+                       decoration-success="woo_attribute_sync_status == 'synced'"
+                       decoration-warning="woo_attribute_sync_status == 'prepared'"
+                       decoration-info="woo_attribute_sync_status == 'not_synced'"/>
+                <field name="woo_attribute_id_display" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_attribute_woo_form_view" model="ir.ui.view">
+        <field name="name">product.attribute.woo.form</field>
+        <field name="model">product.attribute</field>
+        <field name="inherit_id" ref="product.product_attribute_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='sale_main_fields']" position="inside">
+                <field name="woo_attribute_sync_status" widget="badge"
+                       decoration-success="woo_attribute_sync_status == 'synced'"
+                       decoration-warning="woo_attribute_sync_status == 'prepared'"
+                       decoration-info="woo_attribute_sync_status == 'not_synced'"/>
+                <field name="woo_attribute_id_display" readonly="1"/>
+            </xpath>
+            <xpath expr="//page[@name='attribute_values']/field[@name='value_ids']/tree/field[@name='name']" position="after">
+                <field name="woo_attribute_term_sync_status" widget="badge" optional="show"
+                       decoration-success="woo_attribute_term_sync_status == 'synced'"
+                       decoration-warning="woo_attribute_term_sync_status == 'prepared'"
+                       decoration-info="woo_attribute_term_sync_status == 'not_synced'"/>
+                <field name="woo_attribute_term_id_display" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_attribute_value_woo_list_view" model="ir.ui.view">
+        <field name="name">product.attribute.value.woo.list</field>
+        <field name="model">product.attribute.value</field>
+        <field name="inherit_id" ref="product.product_attribute_value_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="woo_attribute_term_sync_status" widget="badge" optional="show"
+                       decoration-success="woo_attribute_term_sync_status == 'synced'"
+                       decoration-warning="woo_attribute_term_sync_status == 'prepared'"
+                       decoration-info="woo_attribute_term_sync_status == 'not_synced'"/>
+                <field name="woo_attribute_term_id_display" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

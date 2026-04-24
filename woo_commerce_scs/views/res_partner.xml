@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Inherited Form View: Add WooCommerce Export Status to res.partner -->
+    <record id="res_partner_form_woo_export" model="ir.ui.view">
+        <field name="name">res.partner.form.woo.export</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" type="object" name="woo_export_customers"
+                        icon="fa-upload" invisible="not is_woo_customer">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text" style="color:green;" invisible="not is_exported_to_woo">✓ Exported</span>
+                        <span class="o_stat_text" style="color:orange;" invisible="is_exported_to_woo">⚠ Not Exported</span>
+                        <span class="o_stat_text">to WooCommerce</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='function']" position="after">
+                <field name="is_woo_customer" string="Is WooCommerce Customer?" widget="boolean_toggle" readonly="1"/>
+                <field name="is_exported_to_woo" string="Exported to WooCommerce?" widget="boolean_toggle" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- WooCommerce Partner Tree View -->
+    <record id="view_woo_partner_tree" model="ir.ui.view">
+        <field name="name">res.partner.tree.woo</field>
+        <field name="model">res.partner</field>
+        <field eval="100" name="priority"/>
+        <field name="arch" type="xml">
+            <tree create="false" sample="1">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="is_woo_customer" string="Woo Customer" widget="boolean_toggle" readonly="1"/>
+                <field name="is_exported_to_woo" string="Exported to Woo" widget="boolean_toggle" readonly="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Search Filter for WooCommerce Partner -->
+    <record id="view_res_partner_filter_woo" model="ir.ui.view">
+        <field name="name">res.partner.filter.woo</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="woo_customers" string="WooCommerce Customers" 
+                        domain="[('is_woo_customer','=',True)]"/>
+                <filter name="woo_exported" string="Exported to WooCommerce" 
+                        domain="[('is_exported_to_woo','=',True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_woo_partner" model="ir.actions.act_window">
+        <field name="name">WooCommerce Customers</field>
+        <field name="res_model">res.partner</field>
+        <field name="domain">[('is_woo_customer','=',True)]</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_woo_partner_tree"/>
+        <field name="search_view_id" ref="view_res_partner_filter_woo"/>
+        <field name="context">{'default_is_woo_customer': True}</field>
+        <field name="help" type="html">
+            <div>
+                <p class="o_view_nocontent_smiling_face">
+                    <b>There are no WooCommerce Customers created yet.</b>
+                </p>
+                <p>
+                    You cannot create WooCommerce Customers directly from here. Customers can be created in 2 ways:
+                </p>
+                <p>
+                    <b>1. Manual Import:</b>
+                    <br/>
+                    Go to WooCommerce → Configuration → Customers and select your instance to import customers from WooCommerce.
+                </p>
+                <p>
+                    <b>2. Via Order Import:</b>
+                    <br/>
+                    When you import orders from WooCommerce, customers are automatically created in Odoo.
+                </p>
+                <p>
+                    <b>Exporting Customers:</b>
+                    <br/>
+                    Click the <b>Export</b> button on a customer's record to export them to your WooCommerce store.
+                </p>
+            </div>
+        </field>
+    </record>
+
+    <!-- Removed: Customers was under woo_sales_menu which has been removed.
+         Customers are managed from Odoo native Contacts / Sales > Customers. -->
+
+</odoo>

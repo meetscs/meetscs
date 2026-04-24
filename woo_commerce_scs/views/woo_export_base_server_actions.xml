@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================ WIZARD FORMS ================================================================ -->
+
+    <!-- 1. Direct Product Export Form -->
+    <!-- <record id="view_woo_export_product_wizard_form" model="ir.ui.view">
+        <field name="name">woo.export.product.wizard.form</field>
+        <field name="model">woo.export.product.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Export Products to WooCommerce">
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        <strong>Export Products to WooCommerce</strong><br/>
+                        Selected products will be pushed directly to WooCommerce.
+                        After export, an <b>Export Log</b> will open showing each product with:
+                        <ul>
+                            <li>✅ <b>In WooCommerce?</b> — whether the product already exists there</li>
+                            <li>Result: <em>Exported / Skipped / Failed / No SKU</em></li>
+                            <li>The WooCommerce product ID and any error details</li>
+                        </ul>
+                        Products without an <b>Internal Reference (SKU)</b> will be skipped.
+                    </div>
+                    <group>
+                        <group string="Instance">
+                            <field name="woo_instance_id" required="1" options="{'no_create': True, 'no_create_edit': True}"/>
+                        </group>
+                        <group string="Options">
+                            <field name="force_update"/>
+                            <field name="force_image" invisible="force_update == False"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_export_products" string="Export &amp; View Log" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record> -->
+
+    <!-- 2. Customer Export Form -->
+    <record id="view_woo_export_customer_wizard_form" model="ir.ui.view">
+        <field name="name">woo.export.customer.wizard.form</field>
+        <field name="model">woo.export.customer.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Export Customers to WooCommerce">
+                <sheet>
+                    <div class="alert alert-info" role="alert">Selected customers will be created or updated in WooCommerce.</div>
+                    <group><field name="woo_instance_id" required="1" options="{'no_create': True, 'no_create_edit': True}"/></group>
+                </sheet>
+                <footer>
+                    <button name="action_export_customers" string="Export Customers" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- 3. Attribute Export Form -->
+    <record id="view_woo_export_attribute_wizard_form" model="ir.ui.view">
+        <field name="name">woo.export.attribute.wizard.form</field>
+        <field name="model">woo.export.attribute.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Export Attributes to WooCommerce">
+                <sheet>
+                    <div class="alert alert-info" role="alert">Selected attributes and their values will be created in WooCommerce.</div>
+                    <group><field name="woo_instance_id" required="1" options="{'no_create': True, 'no_create_edit': True}"/></group>
+                </sheet>
+                <footer>
+                    <button name="action_export_attributes" string="Export Attributes" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- 4. Category Export Form -->
+    <record id="view_woo_export_category_wizard_form" model="ir.ui.view">
+        <field name="name">woo.export.category.wizard.form</field>
+        <field name="model">woo.export.category.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Export Categories to WooCommerce">
+                <sheet>
+                    <div class="alert alert-info" role="alert">Selected WooCommerce categories (not yet exported) will be pushed. Parent categories are exported automatically first.</div>
+                    <group><field name="woo_instance_id" required="1" options="{'no_create': True, 'no_create_edit': True}"/></group>
+                </sheet>
+                <footer>
+                    <button name="action_export_categories" string="Export Categories" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- 5. Stock Export Form -->
+    <record id="view_woo_export_stock_wizard_form" model="ir.ui.view">
+        <field name="name">woo.export.stock.wizard.form</field>
+        <field name="model">woo.export.stock.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Export Stock to WooCommerce">
+                <sheet>
+                    <div class="alert alert-info" role="alert">Stock quantities for already-exported products will be queued for update in WooCommerce.</div>
+                    <group><field name="woo_instance_id" required="1" options="{'no_create': True, 'no_create_edit': True}"/></group>
+                </sheet>
+                <footer>
+                    <button name="action_export_stock" string="Export Stock" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- 6. Order Status Form -->
+    <record id="view_woo_export_order_status_wizard_form" model="ir.ui.view">
+        <field name="name">woo.export.order.status.wizard.form</field>
+        <field name="model">woo.export.order.status.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Update Order Status in WooCommerce">
+                <sheet>
+                    <div class="alert alert-info" role="alert">For each selected WooCommerce-linked order with all deliveries done, the status is updated to 'completed'.</div>
+                    <group><field name="woo_instance_id" required="1" options="{'no_create': True, 'no_create_edit': True}"/></group>
+                </sheet>
+                <footer>
+                    <button name="action_update_order_status" string="Update Order Status" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- 7. Coupon Export Form -->
+    <record id="view_woo_export_coupon_wizard_form" model="ir.ui.view">
+        <field name="name">woo.export.coupon.wizard.form</field>
+        <field name="model">woo.export.coupon.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Export Coupons to WooCommerce">
+                <sheet>
+                    <div class="alert alert-info" role="alert">All unexported coupon codes from the selected program(s) will be pushed to WooCommerce using the selected instance.</div>
+                    <group><field name="woo_instance_id" required="1" options="{'no_create': True, 'no_create_edit': True}"/></group>
+                </sheet>
+                <footer>
+                    <button name="action_export_coupons" string="Export Coupons" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ================================================================ ACTION BINDINGS ================================================================ -->
+<!-- 
+    <record id="action_woo_direct_export_product" model="ir.actions.act_window">
+        <field name="name">WooCommerce &#8211; Export Products</field>
+        <field name="res_model">woo.export.product.wizard</field>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="woo_commerce_scs.view_woo_export_product_wizard_form"/>
+    </record> -->
+
+    <record id="action_woo_export_customers_from_partner" model="ir.actions.act_window">
+        <field name="name">WooCommerce &#8211; Export Customers</field>
+        <field name="res_model">woo.export.customer.wizard</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">list</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="woo_commerce_scs.view_woo_export_customer_wizard_form"/>
+    </record>
+
+    <record id="action_woo_export_attributes_from_attr" model="ir.actions.act_window">
+        <field name="name">WooCommerce &#8211; Export Attributes</field>
+        <field name="res_model">woo.export.attribute.wizard</field>
+        <field name="binding_model_id" ref="product.model_product_attribute"/>
+        <field name="binding_view_types">list</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="woo_commerce_scs.view_woo_export_attribute_wizard_form"/>
+    </record>
+
+    <record id="action_woo_export_categories_from_categ" model="ir.actions.act_window">
+        <field name="name">WooCommerce &#8211; Export Categories</field>
+        <field name="res_model">woo.export.category.wizard</field>
+        <field name="binding_model_id" ref="woo_commerce_scs.model_woo_product_categ_ept"/>
+        <field name="binding_view_types">list</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="woo_commerce_scs.view_woo_export_category_wizard_form"/>
+    </record>
+
+    <!-- <record id="action_woo_export_stock_from_product" model="ir.actions.act_window">
+        <field name="name">WooCommerce &#8211; Export Stock</field>
+        <field name="res_model">woo.export.stock.wizard</field>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="woo_commerce_scs.view_woo_export_stock_wizard_form"/>
+    </record> -->
+
+    <record id="action_woo_update_order_status_from_sale" model="ir.actions.act_window">
+        <field name="name">WooCommerce &#8211; Update Order Status</field>
+        <field name="res_model">woo.export.order.status.wizard</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_view_types">list</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="woo_commerce_scs.view_woo_export_order_status_wizard_form"/>
+    </record>
+
+
+    <record id="action_woo_export_coupons_from_program" model="ir.actions.act_window">
+        <field name="name">WooCommerce - Export Coupons</field>
+        <field name="res_model">woo.export.coupon.wizard</field>
+        <field name="binding_model_id" ref="loyalty.model_loyalty_program"/>
+        <field name="binding_view_types">list</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="woo_commerce_scs.view_woo_export_coupon_wizard_form"/>
+    </record>
+
+    <record id="action_woo_export_coupons_from_card" model="ir.actions.act_window">
+        <field name="name">WooCommerce - Export Coupons</field>
+        <field name="res_model">woo.export.coupon.wizard</field>
+        <field name="binding_model_id" ref="loyalty.model_loyalty_card"/>
+        <field name="binding_view_types">list</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="woo_commerce_scs.view_woo_export_coupon_wizard_form"/>
+    </record>
+
+
+    <!-- ================================================================ product.template VIEWS — direct export fields ================================================================ -->
+
+    <!-- Tree: boolean + status columns -->
+    <!-- <record id="product_template_tree_woo_direct_inherit" model="ir.ui.view">
+        <field name="name">product.template.tree.woo.direct.inherit</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="standard_price" position="after">
+                <field name="is_exported_to_woo" string="In WooCommerce" readonly="1" optional="show" widget="boolean_toggle"/>
+                <field name="woo_export_state" string="WC Status" readonly="1" optional="show"/>
+            </field>
+        </field>
+    </record> -->
+
+    <!-- Form: smart buttons + error banner + WooCommerce info tab -->
+    <record id="product_template_form_woo_direct_inherit" model="ir.ui.view">
+        <field name="name">product.template.form.woo.direct.inherit</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+
+            <div name="button_box" position="inside">
+                <button class="oe_stat_button" type="object" name="action_open_in_woocommerce"
+                        icon="fa-shopping-cart" invisible="woo_export_state != 'success'">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text" style="color:green;">✓ WooCommerce</span>
+                        <span class="o_stat_value"><field name="woo_product_id" readonly="1"/></span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" type="object" name="action_reset_woo_export"
+                        icon="fa-exclamation-triangle" invisible="woo_export_state != 'failed'">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text" style="color:red;">✗ Export Failed</span>
+                        <span class="o_stat_text">Reset &amp; retry</span>
+                    </div>
+                </button>
+            </div>
+
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-danger" role="alert" invisible="woo_export_state != 'failed'">
+                    <strong>Last WooCommerce Export Error: </strong>
+                    <field name="woo_export_error" readonly="1" nolabel="1"/>
+                </div>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page string="WooCommerce" name="woo_direct_tab">
+                    <group string="Export Status">
+                        <group>
+                            <field name="is_exported_to_woo" readonly="1" widget="boolean_toggle"/>
+                            <field name="woo_export_state" readonly="1"/>
+                            <field name="woo_product_type_direct" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="woo_product_id" readonly="1"/>
+                            <field name="woo_instance_id" readonly="1" options="{'no_create': True, 'no_create_edit': True}"/>
+                            <field name="woo_regular_price" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Export Error" invisible="woo_export_state != 'failed'">
+                        <field name="woo_export_error" nolabel="1" readonly="1" colspan="2"/>
+                    </group>
+                    <p class="text-muted">
+                        To export: select product(s) in the list → <strong>Action → WooCommerce – Export Products</strong>
+                    </p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Search: export status filters + groupby -->
+    <record id="product_template_search_woo_direct_inherit" model="ir.ui.view">
+        <field name="name">product.template.search.woo.direct.inherit</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <search>
+                <filter string="Exported to WooCommerce"  name="woo_exported"       domain="[('is_exported_to_woo','=',True)]"/>
+                <filter string="WooCommerce Export Failed" name="woo_export_failed"  domain="[('woo_export_state','=','failed')]"/>
+                <filter string="Not Exported to WooCommerce" name="woo_not_exported" domain="[('woo_export_state','=','draft')]"/>
+                <separator/>
+                <group expand="0" string="WooCommerce">
+                    <filter string="WC Export Status"   name="group_woo_state"    context="{'group_by':'woo_export_state'}"/>
+                    <filter string="WC Instance"        name="group_woo_instance" context="{'group_by':'woo_instance_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- product.product tree: show variation ID -->
+    <record id="product_product_tree_woo_variant_inherit" model="ir.ui.view">
+        <field name="name">product.product.tree.woo.variant.inherit</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_product_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="standard_price" position="after">
+                <field name="woo_variant_woo_id" string="WooCommerce Variation ID" readonly="1" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- ================================================================ -->
+    <!-- EXPORT LOG VIEWS — opened automatically after product export      -->
+    <!-- ================================================================ -->
+
+    <!-- Tree view: one row per product, colour-coded by result -->
+    <record id="view_woo_product_export_log_tree" model="ir.ui.view">
+        <field name="name">woo.product.export.log.tree</field>
+        <field name="model">woo.product.export.log</field>
+        <field name="arch" type="xml">
+            <tree string="WooCommerce Export Log"
+                  decoration-success="export_result == 'success'"
+                  decoration-warning="export_result == 'skipped'"
+                  decoration-danger="export_result == 'failed'"
+                  decoration-muted="export_result == 'no_sku'"
+                  create="false" edit="false" delete="false">
+                <field name="product_name" string="Product"/>
+                <field name="woo_instance_id" string="Instance"/>
+                <field name="in_woocommerce" string="In WooCommerce?" widget="boolean_toggle" readonly="1"/>
+                <field name="woo_product_id" string="WooCommerce ID" optional="show"/>
+                <field name="export_result" string="Result"/>
+                <field name="error_message" string="Error / Notes" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form view: detail view for a single log line (mainly for long errors) -->
+    <record id="view_woo_product_export_log_form" model="ir.ui.view">
+        <field name="name">woo.product.export.log.form</field>
+        <field name="model">woo.product.export.log</field>
+        <field name="arch" type="xml">
+            <form string="Export Log Detail" create="false" edit="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="product_name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="WooCommerce">
+                            <field name="woo_instance_id" readonly="1"/>
+                            <field name="in_woocommerce" readonly="1" widget="boolean_toggle"/>
+                            <field name="woo_product_id" readonly="1"/>
+                            <field name="woo_product_url" readonly="1" widget="url"
+                                   invisible="not woo_product_url"/>
+                        </group>
+                        <group string="Export Result">
+                            <field name="export_result" readonly="1"/>
+                            <field name="product_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Error / Notes"
+                           invisible="not error_message">
+                        <field name="error_message" readonly="1" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search view with group-by result filter -->
+    <record id="view_woo_product_export_log_search" model="ir.ui.view">
+        <field name="name">woo.product.export.log.search</field>
+        <field name="model">woo.product.export.log</field>
+        <field name="arch" type="xml">
+            <search string="Export Log">
+                <field name="product_name"/>
+                <field name="woo_instance_id"/>
+                <filter name="in_woocommerce" string="In WooCommerce" domain="[('in_woocommerce','=',True)]"/>
+                <filter name="not_in_woocommerce" string="Not in WooCommerce" domain="[('in_woocommerce','=',False)]"/>
+                <separator/>
+                <filter name="filter_success" string="Exported" domain="[('export_result','=','success')]"/>
+                <filter name="filter_skipped" string="Skipped" domain="[('export_result','=','skipped')]"/>
+                <filter name="filter_failed" string="Failed" domain="[('export_result','=','failed')]"/>
+                <filter name="filter_no_sku" string="No SKU" domain="[('export_result','=','no_sku')]"/>
+                <separator/>
+                <group expand="1" string="Group By">
+                    <filter name="group_result" string="Result" context="{'group_by': 'export_result'}"/>
+                    <filter name="group_instance" string="Instance" context="{'group_by': 'woo_instance_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo>

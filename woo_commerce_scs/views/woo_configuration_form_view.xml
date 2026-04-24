@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+    ================================================================
+    WooCommerce SCS — Unified Configuration Form View
+    ================================================================
+    Replaces the kanban dashboard + 4-step onboarding banner with
+    one single form view covering:
+
+      Step 1 · Create / Select Instance  (res.config.woo.instance)
+      Step 2 · ERP & Basic Configuration (res.config.settings)
+      Step 3 · Financial Status, Webhooks & Activity
+      Step 4 · Scheduler button → opens existing cron wizard
+
+    Changes made to eliminate the onboarding banner:
+      • view_woo_instance_kanban — banner_route and js_class removed
+      • woo_kanban_action_ept   — view_mode changed to form, points
+                                   to this view
+    ================================================================
+    -->
+
+    <!-- ══════════════════════════════════════════════════════════
+         1. UNIFIED CONFIGURATION FORM VIEW
+            Model: res.config.settings (same as all onboarding wizards)
+            All woo_* config fields live here — verified against
+            res_config.py field definitions.
+    ══════════════════════════════════════════════════════════ -->
+    <record id="woo_unified_configuration_form_view" model="ir.ui.view">
+        <field name="name">woo.unified.configuration.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority">1005</field>
+        <field name="arch" type="xml">
+            <form string="WooCommerce Configuration">
+                <sheet>
+
+                    <!-- ─── PAGE TITLE ─── -->
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <h2 class="mt0" style="color:#7c4dff;">
+                                <i class="fa fa-wordpress mr-2"/>
+                                WooCommerce Configuration
+                            </h2>
+                            <p class="text-muted mb0">
+                                Configure your WooCommerce integration in one place.
+                                Complete all steps below to get started.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ══════════════════════════════════════════════
+                         STEP 1 · INSTANCE
+                    ══════════════════════════════════════════════ -->
+                    <div class="o_horizontal_separator mb4">
+                        <span class="badge badge-pill"
+                              style="font-size:12px;">
+                            Step 1
+                        </span>
+                        <b class="ml-2" style="font-size:15px;">Instance</b>
+                    </div>
+                    <p class="text-muted mt0 mb8">
+                        Select an existing instance or go to
+                        <b>Configuration → Instances</b> to create a new one.
+                        All sections below unlock once an instance is selected.
+                    </p>
+
+                    <group>
+                        <group>
+                            <field name="woo_instance_id"
+                                   string="WooCommerce Instance"
+                                   options="{'no_create': True, 'no_create_edit': True}"/>
+                            <field name="woo_company_id" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <!-- ══════════════════════════════════════════════
+                         Everything below requires an instance
+                    ══════════════════════════════════════════════ -->
+                    <div invisible="not woo_instance_id">
+
+                        <!-- ══════════════════════════════════════════
+                             STEP 2 · ERP & BASIC CONFIGURATION
+                        ══════════════════════════════════════════ -->
+                        <div class="o_horizontal_separator mt24 mb4">
+                            <span class="badge badge-pill"
+                                  style="font-size:12px;">
+                                Step 2
+                            </span>
+                            <b class="ml-2" style="font-size:15px;">ERP &amp; Basic Configuration</b>
+                        </div>
+
+                        <!-- 2a · General -->
+                        <group string="General">
+                            <group>
+                                <field name="woo_warehouse_id"
+                                       options="{'no_create': True, 'no_create_edit': True}"
+                                       required="woo_instance_id"/>
+                                <field name="woo_lang_id"
+                                       options="{'no_open': True, 'no_create': True, 'no_create_edit': True}"
+                                       required="woo_instance_id"/>
+                                <field name="woo_attribute_type"
+                                       widget="selection"
+                                       required="woo_instance_id"/>
+                            </group>
+                            <group>
+                                <field name="woo_stock_export_warehouse_ids"
+                                       string="Export Stock Warehouses"
+                                       widget="many2many_tags"
+                                       options="{'no_create': True, 'no_create_edit': True}"
+                                       required="woo_instance_id"/>
+                            </group>
+                        </group>
+
+                        <!-- 2b · Product -->
+                        <group string="Product">
+                            <group>
+                                <field name="woo_sync_images_with_product"
+                                       string="Sync / Import Images?"
+                                       widget="boolean_toggle"/>
+                                <field name="woo_sync_price_with_product"
+                                       string="Sync / Import Product Price?"
+                                       widget="boolean_toggle"/>
+                                <field name="woo_auto_import_product"
+                                       widget="boolean_toggle"/>
+                            </group>
+                            <group>
+                                <field name="woo_weight_uom_id"
+                                       widget="selection"
+                                       options="{'no_open': True, 'no_create': True, 'no_create_edit': True}"
+                                       required="woo_instance_id"/>
+                                <field name="woo_extra_pricelist_id"
+                                       string="Instance Extra Pricelist"
+                                       options="{'no_create': True, 'no_create_edit': True}"/>
+                            </group>
+                        </group>
+
+                        <!-- 2c · Order -->
+                        <group string="Order">
+                            <group>
+                                <field name="woo_import_order_status_ids"
+                                       string="Import Order Status"
+                                       widget="many2many_tags"
+                                       options="{'no_create': True, 'no_create_edit': True}"/>
+                                <field name="woo_pricelist_id"
+                                       string="Pricelist"
+                                       options="{'no_create': True, 'no_create_edit': True}"/>
+                                <field name="woo_sales_team_id"
+                                       string="Sales Team"
+                                       options="{'no_create': True, 'no_create_edit': True}"/>
+                                <field name="woo_payment_term_id"
+                                       string="Payment Terms"
+                                       options="{'no_create': True, 'no_create_edit': True}"/>
+                                <field name="woo_import_order_after_date"
+                                       string="Import Orders After Date"/>
+                            </group>
+                            <group>
+                                <field name="woo_import_partner_as_company"
+                                       string="Import Customer as Company?"
+                                       widget="boolean_toggle"/>
+                                <field name="woo_custom_order_prefix"
+                                       string="Use Odoo Default Sequence?"
+                                       widget="boolean_toggle"/>
+                                <field name="woo_order_prefix"
+                                       string="Order Prefix"
+                                       invisible="woo_custom_order_prefix"/>
+                                <field name="woo_analytic_account_id"
+                                       string="Analytic Account"
+                                       groups="analytic.group_analytic_accounting"/>
+                            </group>
+                        </group>
+
+                        <!-- 2d · Tax -->
+                        <group string="Tax">
+                            <group>
+                                <field name="woo_apply_tax"
+                                       widget="selection"
+                                       string="Apply Tax"
+                                       required="woo_instance_id"/>
+                                <field name="woo_tax_rounding_method"
+                                       widget="radio"
+                                       string="Tax Rounding Method"/>
+                            </group>
+                            <group>
+                                <field name="woo_invoice_tax_account_id"
+                                       string="Invoice Tax Account"
+                                       invisible="woo_apply_tax == 'odoo_tax'"
+                                       required="woo_apply_tax == 'create_woo_tax'"
+                                       options="{'no_create': True, 'no_create_edit': True}"/>
+                                <field name="woo_credit_note_tax_account_id"
+                                       string="Credit Note Tax Account"
+                                       invisible="woo_apply_tax == 'odoo_tax'"
+                                       required="woo_apply_tax == 'create_woo_tax'"
+                                       options="{'no_create': True, 'no_create_edit': True}"/>
+                            </group>
+                        </group>
+
+                        <!-- Save Step 2 -->
+                        <div class="mb16">
+                            <button string="Save Basic Configuration"
+                                    name="woo_save_basic_configurations"
+                                    type="object"
+                                    class="btn btn-primary"/>
+                        </div>
+
+                        <!-- ══════════════════════════════════════════
+                             STEP 3 · FINANCIAL STATUS, WEBHOOKS & ACTIVITY
+                        ══════════════════════════════════════════ -->
+                        <div class="o_horizontal_separator mt24 mb4">
+                            <span class="badge badge-pill"
+                                  style="font-size:12px;">
+                                Step 3
+                            </span>
+                            <b class="ml-2" style="font-size:15px;">Financial Status, Webhooks &amp; Activity</b>
+                        </div>
+
+                        <!-- 3a · Stock -->
+                        <group string="Stock">
+                            <group>
+                                <field name="woo_stock_field"
+                                       string="Export Stock Field"
+                                       options="{'no_open': True, 'no_create': True, 'no_create_edit': True}"
+                                       domain="[('model_id.model','=','product.product'),('name','in',['free_qty','virtual_available','qty_available'])]"/>
+                            </group>
+                        </group>
+
+                        <!-- 3b · Webhooks -->
+                        <group string="Webhook Configuration">
+                            <div colspan="2" class="alert alert-warning" role="alert">
+                                Enabling a webhook creates (or reactivates) webhooks for all
+                                related events (create, update, delete). Disabling deactivates them.
+                            </div>
+                            <group>
+                                <field name="create_woo_product_webhook"
+                                       string="Manage Products via Webhooks"
+                                       widget="boolean_toggle"/>
+                                <field name="create_woo_order_webhook"
+                                       string="Manage Orders via Webhooks"
+                                       widget="boolean_toggle"/>
+                            </group>
+                            <group>
+                                <field name="create_woo_customer_webhook"
+                                       string="Manage Customers via Webhooks"
+                                       widget="boolean_toggle"/>
+                                <field name="create_woo_coupon_webhook"
+                                       string="Manage Coupons via Webhooks"
+                                       widget="boolean_toggle"/>
+                            </group>
+                        </group>
+
+                        <!-- 3c · Scheduled Activity -->
+                        <group string="Schedule Activity on Errors">
+                            <group>
+                                <field name="woo_is_create_schedule_activity"
+                                       string="Create Activity on Sync Failure?"
+                                       widget="boolean_toggle"/>
+                                <field name="woo_activity_type_id"
+                                       string="Activity Type"
+                                       invisible="not woo_is_create_schedule_activity"
+                                       required="woo_is_create_schedule_activity"
+                                       options="{'no_open': True, 'no_create': True, 'no_create_edit': True}"/>
+                            </group>
+                            <group>
+                                <field name="woo_user_ids"
+                                       string="Responsible Users"
+                                       invisible="not woo_is_create_schedule_activity"
+                                       required="woo_is_create_schedule_activity"
+                                       widget="many2many_tags"
+                                       options="{'no_create': True, 'no_create_edit': True}"/>
+                                <field name="woo_date_deadline"
+                                       string="Deadline Lead Days"
+                                       invisible="not woo_is_create_schedule_activity"
+                                       required="woo_is_create_schedule_activity"/>
+                            </group>
+                        </group>
+
+                        <!-- 3d · Digest Email -->
+                        <group string="Digest Email">
+                            <group>
+                                <field name="is_woo_digest"
+                                       string="Enable Periodic Digest Email?"
+                                       widget="boolean_toggle"/>
+                            </group>
+                        </group>
+
+                        <!-- 3e · Financial Status lines -->
+                        <group string="Financial Status Configurations">
+                            <div colspan="2">
+                                <field name="woo_financial_status_ids" nolabel="1"/>
+                            </div>
+                        </group>
+
+                        <!-- Save Step 3 -->
+                        <div class="mb16">
+                            <button string="Save Financial Status"
+                                    name="woo_save_financial_status_configurations"
+                                    type="object"
+                                    class="btn btn-primary"/>
+                        </div>
+
+                        <!-- ══════════════════════════════════════════
+                             STEP 4 · SCHEDULER CONFIGURATION
+                        ══════════════════════════════════════════ -->
+                        <div class="o_horizontal_separator mt24 mb4">
+                            <span class="badge badge-pill"
+                                  style="font-size:12px;">
+                                Step 4
+                            </span>
+                            <b class="ml-2" style="font-size:15px;">Scheduler Configuration</b>
+                        </div>
+                        <p class="text-muted mt0 mb8">
+                            Set up automated cron jobs for importing orders, syncing statuses,
+                            importing products, and updating stock. Click below to open the
+                            scheduler setup wizard.
+                        </p>
+                        <div class="mb16">
+                            <button string="Configure Schedulers"
+                                    name="%(woo_commerce_scs.action_wizard_woo_cron_configuration_ept)d"
+                                    type="action"
+                                    class="btn btn-primary"
+                                    context="{'default_woo_instance_id': woo_instance_id,
+                                              'is_calling_from_onboarding_panel': True,
+                                              'is_instance_exists': True}"/>
+                        </div>
+
+                    </div>
+                    <!-- /end instance-required wrapper -->
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ══════════════════════════════════════════════════════════
+         2. WINDOW ACTION — opens the unified form configuration
+    ══════════════════════════════════════════════════════════ -->
+    <record id="action_woo_unified_configuration_form" model="ir.actions.act_window">
+        <field name="name">WooCommerce Configuration</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="woo_unified_configuration_form_view"/>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'woo_commerce_scs'}</field>
+    </record>
+
+    <!-- ══════════════════════════════════════════════════════════
+         3. MENU ITEMS — quick setup and dashboard navigation
+    ══════════════════════════════════════════════════════════ -->
+
+    <!-- Quick Setup entry under Configuration -->
+    <menuitem id="menu_woo_quick_setup"
+              name="Quick Setup"
+              parent="woo_commerce_scs.woo_configuration_menu_items"
+              action="action_woo_unified_configuration_form"
+              sequence="2"
+              groups="woo_commerce_scs.group_woo_manager_ept"/>
+
+</odoo>

@@ -1,0 +1,181 @@
+<templates xml:space="preserve">
+    <t t-name="woo_commerce_scs.WooDashboard">
+        <div class="o_woo_dashboard">
+            <div class="o_woo_dash_header">
+                <div>
+                    <div class="o_woo_dash_eyebrow">WooCommerce Operations</div>
+                    <h1 class="o_woo_dash_title">Multi-Instance Dashboard</h1>
+                    <p class="o_woo_dash_subtitle">Track stores, queues, customers, refunds, and sales from one place.</p>
+                </div>
+                <button class="btn btn-primary o_woo_dash_refresh" t-on-click="loadDashboard">
+                    <i class="fa fa-refresh me-2"/>Refresh
+                </button>
+            </div>
+
+            <t t-if="state.loading">
+                <div class="o_woo_dash_state">
+                    <i class="fa fa-circle-o-notch fa-spin me-2"/>Loading WooCommerce dashboard...
+                </div>
+            </t>
+
+            <t t-elif="state.error">
+                <div class="o_woo_dash_state o_woo_dash_state_error">
+                    <i class="fa fa-exclamation-triangle me-2"/>
+                    <t t-esc="state.error"/>
+                </div>
+            </t>
+
+            <t t-else="">
+                <div class="o_woo_dash_totals">
+                    <div class="o_woo_dash_total_card o_woo_dash_total_card_primary">
+                        <div class="o_woo_dash_total_label">Active Instances</div>
+                        <div class="o_woo_dash_total_value" t-esc="state.totals.instances || 0"/>
+                    </div>
+                    <div class="o_woo_dash_total_card">
+                        <div class="o_woo_dash_total_label">Orders</div>
+                        <div class="o_woo_dash_total_value" t-esc="state.totals.orders || 0"/>
+                    </div>
+                    <div class="o_woo_dash_total_card">
+                        <div class="o_woo_dash_total_label">Products</div>
+                        <div class="o_woo_dash_total_value" t-esc="state.totals.products || 0"/>
+                    </div>
+                    <div class="o_woo_dash_total_card">
+                        <div class="o_woo_dash_total_label">Customers</div>
+                        <div class="o_woo_dash_total_value" t-esc="state.totals.customers || 0"/>
+                    </div>
+                    <div class="o_woo_dash_total_card">
+                        <div class="o_woo_dash_total_label">Refunds</div>
+                        <div class="o_woo_dash_total_value" t-esc="state.totals.refunds || 0"/>
+                    </div>
+                    <div class="o_woo_dash_total_card">
+                        <div class="o_woo_dash_total_label">Coupons</div>
+                        <div class="o_woo_dash_total_value" t-esc="state.totals.coupons || 0"/>
+                    </div>
+                    <div class="o_woo_dash_total_card">
+                        <div class="o_woo_dash_total_label">Pending Queues</div>
+                        <div class="o_woo_dash_total_value" t-esc="state.totals.queued || 0"/>
+                    </div>
+                </div>
+
+                <t t-if="!state.instances.length">
+                    <div class="o_woo_dash_state">
+                        No active WooCommerce instances found.
+                    </div>
+                </t>
+
+                <div class="o_woo_dash_grid">
+                    <t t-foreach="state.instances" t-as="instance" t-key="instance.id">
+                        <div class="o_woo_dash_instance_card">
+                            <div class="o_woo_dash_instance_top">
+                                <div>
+                                    <div class="o_woo_dash_instance_name" t-esc="instance.name"/>
+                                    <div class="o_woo_dash_instance_meta">
+                                        <span t-esc="instance.company_name"/>
+                                        <span class="o_woo_dash_dot"/>
+                                        <span t-esc="instance.host"/>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-secondary btn-sm" t-on-click="() => this.openInstance(instance.id)">
+                                    Open
+                                </button>
+                            </div>
+
+                            <div class="o_woo_dash_sales_band">
+                                <div>
+                                    <div class="o_woo_dash_total_label">Sales This Period</div>
+                                    <div class="o_woo_dash_sales_value" t-esc="formatAmount(instance)"/>
+                                </div>
+                                <div class="o_woo_dash_compare">
+                                    <span class="o_woo_dash_compare_label" t-esc="instance.comparison_type || 'Period'"/>
+                                    <span class="o_woo_dash_compare_value" t-esc="instance.comparison_value || 0"/>
+                                </div>
+                            </div>
+
+                            <div class="o_woo_dash_body">
+                                <div class="o_woo_dash_kpi_grid">
+                                    <button class="o_woo_dash_kpi o_woo_dash_kpi_orders" t-on-click="() => this.openOrders(instance.id)">
+                                        <span class="o_woo_dash_kpi_icon"><i class="fa fa-shopping-bag"/></span>
+                                        <span class="o_woo_dash_kpi_label">Orders</span>
+                                        <span class="o_woo_dash_kpi_value" t-esc="instance.order_count"/>
+                                    </button>
+                                    <button class="o_woo_dash_kpi o_woo_dash_kpi_products" t-on-click="() => this.openProducts(instance.id)">
+                                        <span class="o_woo_dash_kpi_icon"><i class="fa fa-cube"/></span>
+                                        <span class="o_woo_dash_kpi_label">Products</span>
+                                        <span class="o_woo_dash_kpi_value" t-esc="instance.product_count"/>
+                                    </button>
+                                    <button class="o_woo_dash_kpi o_woo_dash_kpi_customers" t-on-click="() => this.openCustomers(instance.id)">
+                                        <span class="o_woo_dash_kpi_icon"><i class="fa fa-users"/></span>
+                                        <span class="o_woo_dash_kpi_label">Customers</span>
+                                        <span class="o_woo_dash_kpi_value" t-esc="instance.customer_count"/>
+                                    </button>
+                                    <button class="o_woo_dash_kpi o_woo_dash_kpi_refunds" t-on-click="() => this.openRefunds(instance.id)">
+                                        <span class="o_woo_dash_kpi_icon"><i class="fa fa-undo"/></span>
+                                        <span class="o_woo_dash_kpi_label">Refunds</span>
+                                        <span class="o_woo_dash_kpi_value" t-esc="instance.refund_count"/>
+                                    </button>
+                                    <button class="o_woo_dash_kpi o_woo_dash_kpi_coupon" t-on-click="() => this.openCoupons(instance.id)">
+                                        <span class="o_woo_dash_kpi_icon"><i class="fa fa-ticket"/></span>
+                                        <span class="o_woo_dash_kpi_label">Coupons</span>
+                                        <span class="o_woo_dash_kpi_value" t-esc="instance.coupon_count"/>
+                                    </button>
+                                    <button class="o_woo_dash_kpi o_woo_dash_kpi_info" t-on-click="() => this.openShippedOrders(instance.id)">
+                                        <span class="o_woo_dash_kpi_icon"><i class="fa fa-truck"/></span>
+                                        <span class="o_woo_dash_kpi_label">Shipped Orders</span>
+                                        <span class="o_woo_dash_kpi_value" t-esc="instance.shipped_count"/>
+                                    </button>
+                                    <button class="o_woo_dash_kpi o_woo_dash_kpi_unshipped" t-on-click="() => this.openUnshippedOrders(instance.id)">
+                                        <span class="o_woo_dash_kpi_icon"><i class="fa fa-clock-o"/></span>
+                                        <span class="o_woo_dash_kpi_label">Unshipped Orders</span>
+                                        <span class="o_woo_dash_kpi_value" t-esc="instance.unshipped_count"/>
+                                    </button>
+                                    <button class="o_woo_dash_kpi o_woo_dash_kpi_cancelled" t-on-click="() => this.openCancelledOrders(instance.id)">
+                                        <span class="o_woo_dash_kpi_icon"><i class="fa fa-ban"/></span>
+                                        <span class="o_woo_dash_kpi_label">Cancelled Orders</span>
+                                        <span class="o_woo_dash_kpi_value" t-esc="instance.cancelled_count"/>
+                                    </button>
+                                </div>
+
+                                <div class="o_woo_dash_side">
+                                    <div class="o_woo_dash_chart_panel">
+                                        <div class="o_woo_dash_chart_title"><i class="fa fa-line-chart me-2"/>Sales Trend</div>
+                                        <div class="o_woo_dash_sparkline">
+                                            <t t-foreach="instance.graph_values" t-as="point" t-key="point.x">
+                                                <div class="o_woo_dash_spark_col">
+                                                    <div class="o_woo_dash_spark_bar"
+                                                         t-att-style="graphStyle(point, point_index, instance.graph_values)"
+                                                         t-att-title="graphTitle(point, instance)"/>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </div>
+
+                                    <div class="o_woo_dash_queue_stack">
+                                        <button class="o_woo_dash_queue_pill" t-on-click="() => this.openQueue(instance.id, 'unshipped')">
+                                            <span><i class="fa fa-clock-o me-2"/>Pending Queue</span>
+                                            <strong t-esc="instance.queued_count"/>
+                                        </button>
+                                        <button class="o_woo_dash_queue_pill o_woo_dash_queue_pill_alt" t-on-click="() => this.openQueue(instance.id, 'shipped')">
+                                            <span><i class="fa fa-check-circle me-2"/>Shipped Queue</span>
+                                            <strong t-esc="instance.shipped_queue_count"/>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="o_woo_dash_footer">
+                                <div>
+                                    <span class="o_woo_dash_footer_label">Last order import</span>
+                                    <strong t-esc="formatDate(instance.last_order_import_date)"/>
+                                </div>
+                                <div>
+                                    <span class="o_woo_dash_footer_label">Last stock sync</span>
+                                    <strong t-esc="formatDate(instance.last_inventory_update_time)"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </div>    
+    </t>
+</templates>
