@@ -1,0 +1,22 @@
+{
+    'name': 'SAP to Odoo Migration',
+    'version': '19.0.1.0.0',
+    'category': 'Technical',
+    'summary': 'Migrate master data (Items, Accounts, Customers, Vendors, Journals, Taxes) from SAP Business One to Odoo 19',
+    'author': 'SerpentCS',
+    'website': 'https://www.serpentcs.com',
+    'depends': ['base', 'account'],
+    'data': [
+        'security/ir.model.access.csv',
+        'views/sap_config_views.xml',
+        'views/sap_migration_item_views.xml',
+        'views/sap_migration_account_views.xml',
+        'views/sap_migration_partner_views.xml',
+        'views/sap_migration_journal_views.xml',
+        'views/sap_migration_tax_views.xml',
+        'views/menu.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'license': 'LGPL-3',
+}

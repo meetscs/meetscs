@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ─── Form view ─────────────────────────────────────────────────────── -->
+    <record id="view_sap_config_form" model="ir.ui.view">
+        <field name="name">sap.config.form</field>
+        <field name="model">sap.config</field>
+        <field name="arch" type="xml">
+            <form string="SAP Migration Configuration">
+                <header>
+                    <button name="action_test_connection" type="object"
+                            string="Test Connection" class="btn-primary"
+                            icon="fa-plug"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Configuration Name"/>
+                        </h1>
+                    </div>
+
+                    <!-- ── Connection Settings ─────────────────────────── -->
+                    <group string="Connection Settings">
+                        <group>
+                            <field name="sap_base_url" placeholder="https://your-server.ngrok-free.app"/>
+                            <field name="sap_api_key" password="True" placeholder="Bearer Token (if any)"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="sap_username"/>
+                            <field name="sap_password" password="True"/>
+                            <field name="connection_status" widget="badge"
+                                   decoration-success="connection_status == 'success'"
+                                   decoration-danger="connection_status == 'failed'"
+                                   decoration-warning="connection_status == 'not_tested'"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+
+                    <!-- ── Endpoint Configuration ─────────────────────── -->
+                    <group string="API Endpoint Paths">
+                        <group>
+                            <field name="items_endpoint"/>
+                            <field name="accounts_endpoint"/>
+                            <field name="customers_endpoint"/>
+                        </group>
+                        <group>
+                            <field name="vendors_endpoint"/>
+                            <field name="journals_endpoint"/>
+                            <field name="taxes_endpoint"/>
+                        </group>
+                    </group>
+
+                    <!-- ── Master Data Fetch ──────────────────────────── -->
+                    <separator string="Fetch Master Data from SAP"/>
+                    <div class="row mt8 mb8 ms-1">
+                        <div class="col-lg-4 col-md-6 col-12 mb-2">
+                            <button name="action_fetch_items" type="object"
+                                    string="Fetch Items (Products)"
+                                    class="btn btn-outline-primary w-100"
+                                    icon="fa-cube"
+                                    confirm="This will fetch all items from SAP and create/update products in Odoo. Continue?"/>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12 mb-2">
+                            <button name="action_fetch_accounts" type="object"
+                                    string="Fetch Accounts"
+                                    class="btn btn-outline-primary w-100"
+                                    icon="fa-book"
+                                    confirm="This will fetch all accounts from SAP and create/update chart of accounts in Odoo. Continue?"/>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12 mb-2">
+                            <button name="action_fetch_customers" type="object"
+                                    string="Fetch Customers"
+                                    class="btn btn-outline-primary w-100"
+                                    icon="fa-users"
+                                    confirm="This will fetch all customers from SAP. Continue?"/>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12 mb-2">
+                            <button name="action_fetch_vendors" type="object"
+                                    string="Fetch Vendors"
+                                    class="btn btn-outline-primary w-100"
+                                    icon="fa-truck"
+                                    confirm="This will fetch all vendors from SAP. Continue?"/>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12 mb-2">
+                            <button name="action_fetch_journals" type="object"
+                                    string="Fetch Journals"
+                                    class="btn btn-outline-primary w-100"
+                                    icon="fa-list-alt"
+                                    confirm="This will fetch all journals from SAP. Continue?"/>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-12 mb-2">
+                            <button name="action_fetch_taxes" type="object"
+                                    string="Fetch Taxes"
+                                    class="btn btn-outline-primary w-100"
+                                    icon="fa-percent"
+                                    confirm="This will fetch all taxes from SAP. Continue?"/>
+                        </div>
+                    </div>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ─── List view ────────────────────────────────────────────────────── -->
+    <record id="view_sap_config_list" model="ir.ui.view">
+        <field name="name">sap.config.list</field>
+        <field name="model">sap.config</field>
+        <field name="arch" type="xml">
+            <list string="SAP Configurations">
+                <field name="name"/>
+                <field name="sap_base_url"/>
+                <field name="company_id"/>
+                <field name="connection_status" widget="badge"
+                       decoration-success="connection_status == 'success'"
+                       decoration-danger="connection_status == 'failed'"
+                       decoration-warning="connection_status == 'not_tested'"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ─── Action ──────────────────────────────────────────────────────── -->
+    <record id="action_sap_config" model="ir.actions.act_window">
+        <field name="name">SAP Configuration</field>
+        <field name="res_model">sap.config</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>
