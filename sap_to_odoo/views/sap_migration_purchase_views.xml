@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sap_migration_purchase_list" model="ir.ui.view">
+        <field name="name">sap.migration.purchase.list</field>
+        <field name="model">sap.migration.purchase</field>
+        <field name="arch" type="xml">
+            <list string="SAP Purchase Orders Migration" decoration-danger="state == 'error'"
+                  decoration-success="state == 'done'">
+                <field name="sap_doc_num"/>
+                <field name="sap_doc_date"/>
+                <field name="sap_vendor_code"/>
+                <field name="sap_vendor_name"/>
+                <field name="sap_doc_total" sum="Total"/>
+                <field name="sap_currency_code"/>
+                <field name="sap_status"/>
+                <field name="odoo_purchase_id"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-danger="state == 'error'"
+                       decoration-warning="state == 'new'"/>
+                <field name="migration_date"/>
+                <button name="action_retry" type="object" string="Retry"
+                        icon="fa-refresh" invisible="state != 'error'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sap_migration_purchase_form" model="ir.ui.view">
+        <field name="name">sap.migration.purchase.form</field>
+        <field name="model">sap.migration.purchase</field>
+        <field name="arch" type="xml">
+            <form string="SAP Purchase Order Migration">
+                <header>
+                    <button name="action_retry" type="object" string="Retry Migration"
+                            class="btn-primary" invisible="state == 'done'"/>
+                    <button name="action_view_purchase" type="object" string="View Odoo PO"
+                            class="btn-secondary" invisible="not odoo_purchase_id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,done,error"/>
+                </header>
+                <sheet>
+                    <group string="SAP Header">
+                        <group>
+                            <field name="sap_doc_num"/>
+                            <field name="sap_doc_date"/>
+                            <field name="sap_delivery_date"/>
+                            <field name="sap_status"/>
+                        </group>
+                        <group>
+                            <field name="sap_vendor_code"/>
+                            <field name="sap_vendor_name"/>
+                            <field name="sap_doc_total"/>
+                            <field name="sap_tax_total"/>
+                            <field name="sap_currency_code"/>
+                            <field name="migration_date"/>
+                        </group>
+                    </group>
+                    <group string="Remarks">
+                        <field name="sap_remarks" nolabel="1"/>
+                    </group>
+                    <group string="Odoo Mapping">
+                        <field name="odoo_purchase_id"/>
+                        <field name="notes"/>
+                    </group>
+                    <group string="Error" invisible="state != 'error'">
+                        <field name="error_message" nolabel="1"/>
+                    </group>
+                    <group string="SAP Lines (JSON)">
+                        <field name="sap_lines" nolabel="1" widget="code"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sap_migration_purchase" model="ir.actions.act_window">
+        <field name="name">Purchase Orders Migration Log</field>
+        <field name="res_model">sap.migration.purchase</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

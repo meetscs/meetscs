@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sap_migration_sale_order_list" model="ir.ui.view">
+        <field name="name">sap.migration.sale.order.list</field>
+        <field name="model">sap.migration.sale.order</field>
+        <field name="arch" type="xml">
+            <list string="SAP Sale Orders Migration" decoration-danger="state == 'error'"
+                  decoration-success="state == 'done'">
+                <field name="sap_doc_num"/>
+                <field name="sap_doc_date"/>
+                <field name="sap_customer_code"/>
+                <field name="sap_customer_name"/>
+                <field name="sap_doc_total" sum="Total"/>
+                <field name="sap_currency_code"/>
+                <field name="sap_status"/>
+                <field name="odoo_sale_order_id"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-danger="state == 'error'"
+                       decoration-warning="state == 'new'"/>
+                <field name="migration_date"/>
+                <button name="action_retry" type="object" string="Retry"
+                        icon="fa-refresh" invisible="state != 'error'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sap_migration_sale_order_form" model="ir.ui.view">
+        <field name="name">sap.migration.sale.order.form</field>
+        <field name="model">sap.migration.sale.order</field>
+        <field name="arch" type="xml">
+            <form string="SAP Sale Order Migration">
+                <header>
+                    <button name="action_retry" type="object" string="Retry Migration"
+                            class="btn-primary" invisible="state == 'done'"/>
+                    <button name="action_view_order" type="object" string="View Odoo Sale Order"
+                            class="btn-secondary" invisible="not odoo_sale_order_id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,done,error"/>
+                </header>
+                <sheet>
+                    <group string="SAP Header">
+                        <group>
+                            <field name="sap_doc_num"/>
+                            <field name="sap_doc_date"/>
+                            <field name="sap_delivery_date"/>
+                            <field name="sap_status"/>
+                        </group>
+                        <group>
+                            <field name="sap_customer_code"/>
+                            <field name="sap_customer_name"/>
+                            <field name="sap_doc_total"/>
+                            <field name="sap_tax_total"/>
+                            <field name="sap_discount"/>
+                            <field name="sap_currency_code"/>
+                            <field name="migration_date"/>
+                        </group>
+                    </group>
+                    <group string="Remarks">
+                        <field name="sap_remarks" nolabel="1"/>
+                    </group>
+                    <group string="Odoo Mapping">
+                        <field name="odoo_sale_order_id"/>
+                        <field name="notes"/>
+                    </group>
+                    <group string="Error" invisible="state != 'error'">
+                        <field name="error_message" nolabel="1"/>
+                    </group>
+                    <group string="SAP Lines (JSON)">
+                        <field name="sap_lines" nolabel="1" widget="code"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sap_migration_sale_order_search" model="ir.ui.view">
+        <field name="name">sap.migration.sale.order.search</field>
+        <field name="model">sap.migration.sale.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="sap_doc_num"/>
+                <field name="sap_customer_name"/>
+                <filter string="Errors" name="state_error" domain="[('state','=','error')]"/>
+                <filter string="Migrated" name="state_done" domain="[('state','=','done')]"/>
+                <filter string="New" name="state_new" domain="[('state','=','new')]"/>
+                <group name="group_by">
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Date" name="group_date"
+                            context="{'group_by': 'sap_doc_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sap_migration_sale_order" model="ir.actions.act_window">
+        <field name="name">Sale Orders Migration Log</field>
+        <field name="res_model">sap.migration.sale.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_sap_migration_sale_order_search"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sap_migration_invoice_list" model="ir.ui.view">
+        <field name="name">sap.migration.invoice.list</field>
+        <field name="model">sap.migration.invoice</field>
+        <field name="arch" type="xml">
+            <list string="SAP Invoices Migration" decoration-danger="state == 'error'"
+                  decoration-success="state == 'done'">
+                <field name="sap_doc_num"/>
+                <field name="sap_move_type" widget="badge"
+                       decoration-info="sap_move_type == 'out_invoice'"
+                       decoration-success="sap_move_type == 'out_refund'"
+                       decoration-warning="sap_move_type == 'in_invoice'"
+                       decoration-danger="sap_move_type == 'in_refund'"/>
+                <field name="sap_doc_date"/>
+                <field name="sap_due_date"/>
+                <field name="sap_partner_name"/>
+                <field name="sap_doc_total" sum="Total"/>
+                <field name="sap_currency_code"/>
+                <field name="odoo_move_id"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-danger="state == 'error'"
+                       decoration-warning="state == 'new'"/>
+                <field name="migration_date"/>
+                <button name="action_retry" type="object" string="Retry"
+                        icon="fa-refresh" invisible="state != 'error'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sap_migration_invoice_form" model="ir.ui.view">
+        <field name="name">sap.migration.invoice.form</field>
+        <field name="model">sap.migration.invoice</field>
+        <field name="arch" type="xml">
+            <form string="SAP Invoice Migration">
+                <header>
+                    <button name="action_retry" type="object" string="Retry Migration"
+                            class="btn-primary" invisible="state == 'done'"/>
+                    <button name="action_view_move" type="object" string="View Odoo Entry"
+                            class="btn-secondary" invisible="not odoo_move_id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,done,error"/>
+                </header>
+                <sheet>
+                    <group string="SAP Header">
+                        <group>
+                            <field name="sap_doc_num"/>
+                            <field name="sap_move_type"/>
+                            <field name="sap_doc_date"/>
+                            <field name="sap_due_date"/>
+                            <field name="sap_ref"/>
+                            <field name="sap_status"/>
+                        </group>
+                        <group>
+                            <field name="sap_partner_code"/>
+                            <field name="sap_partner_name"/>
+                            <field name="sap_doc_total"/>
+                            <field name="sap_tax_total"/>
+                            <field name="sap_currency_code"/>
+                            <field name="migration_date"/>
+                        </group>
+                    </group>
+                    <group string="Remarks">
+                        <field name="sap_remarks" nolabel="1"/>
+                    </group>
+                    <group string="Odoo Mapping">
+                        <field name="odoo_move_id"/>
+                        <field name="notes"/>
+                    </group>
+                    <group string="Error" invisible="state != 'error'">
+                        <field name="error_message" nolabel="1"/>
+                    </group>
+                    <group string="SAP Lines (JSON)">
+                        <field name="sap_lines" nolabel="1" widget="code"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sap_migration_invoice_search" model="ir.ui.view">
+        <field name="name">sap.migration.invoice.search</field>
+        <field name="model">sap.migration.invoice</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="sap_doc_num"/>
+                <field name="sap_partner_name"/>
+                <filter string="Customer Invoices" name="out_invoice"
+                        domain="[('sap_move_type','=','out_invoice')]"/>
+                <filter string="Credit Notes" name="out_refund"
+                        domain="[('sap_move_type','=','out_refund')]"/>
+                <filter string="Vendor Bills" name="in_invoice"
+                        domain="[('sap_move_type','=','in_invoice')]"/>
+                <filter string="Debit Notes" name="in_refund"
+                        domain="[('sap_move_type','=','in_refund')]"/>
+                <separator/>
+                <filter string="Errors" name="state_error" domain="[('state','=','error')]"/>
+                <filter string="Migrated" name="state_done" domain="[('state','=','done')]"/>
+                <group name="group_by">
+                    <filter string="Document Type" name="group_type"
+                            context="{'group_by': 'sap_move_type'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sap_migration_invoice" model="ir.actions.act_window">
+        <field name="name">Invoices Migration Log</field>
+        <field name="res_model">sap.migration.invoice</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_sap_migration_invoice_search"/>
+    </record>
+
+</odoo>

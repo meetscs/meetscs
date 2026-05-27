@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ─── Top-level App Menu ───────────────────────────────────────────── -->
+    <menuitem id="menu_sap_migration_root"
+              name="SAP Migration"
+              sequence="90"
+              web_icon="sap_to_odoo,static/description/icon.png"/>
+
+    <!-- ─── Setup ───────────────────────────────────────────────────────── -->
+    <menuitem id="menu_sap_setup"
+              name="Setup"
+              parent="menu_sap_migration_root"
+              sequence="1"/>
+
+    <menuitem id="menu_sap_config"
+              name="SAP Configuration"
+              parent="menu_sap_setup"
+              action="action_sap_config"
+              sequence="1"/>
+
+    <!-- ─── Master Data ──────────────────────────────────────────────────── -->
+    <menuitem id="menu_sap_master_data"
+              name="Master Data"
+              parent="menu_sap_migration_root"
+              sequence="10"/>
+
+    <menuitem id="menu_sap_items"
+              name="Items (Products)"
+              parent="menu_sap_master_data"
+              action="action_sap_migration_item"
+              sequence="1"/>
+
+    <menuitem id="menu_sap_accounts"
+              name="Accounts"
+              parent="menu_sap_master_data"
+              action="action_sap_migration_account"
+              sequence="2"/>
+
+    <menuitem id="menu_sap_partners"
+              name="Customers &amp; Vendors"
+              parent="menu_sap_master_data"
+              action="action_sap_migration_partner"
+              sequence="3"/>
+
+    <menuitem id="menu_sap_journals"
+              name="Journals"
+              parent="menu_sap_master_data"
+              action="action_sap_migration_journal"
+              sequence="4"/>
+
+    <menuitem id="menu_sap_taxes"
+              name="Taxes"
+              parent="menu_sap_master_data"
+              action="action_sap_migration_tax"
+              sequence="5"/>
+
+    <!-- ─── Transactions ─────────────────────────────────────────────────── -->
+    <menuitem id="menu_sap_transactions"
+              name="Transactions"
+              parent="menu_sap_migration_root"
+              sequence="20"/>
+
+    <menuitem id="menu_sap_sale_orders"
+              name="Sale Orders"
+              parent="menu_sap_transactions"
+              action="action_sap_migration_sale_order"
+              sequence="1"/>
+
+    <menuitem id="menu_sap_invoices"
+              name="Invoices / Credit Notes / Bills / Debit Notes"
+              parent="menu_sap_transactions"
+              action="action_sap_migration_invoice"
+              sequence="2"/>
+
+    <menuitem id="menu_sap_purchases"
+              name="Purchase Orders"
+              parent="menu_sap_transactions"
+              action="action_sap_migration_purchase"
+              sequence="3"/>
+
+    <menuitem id="menu_sap_payments"
+              name="Payments"
+              parent="menu_sap_transactions"
+              action="action_sap_migration_payment"
+              sequence="4"/>
+
+    <menuitem id="menu_sap_journal_entries"
+              name="Journal Entries"
+              parent="menu_sap_transactions"
+              action="action_sap_migration_journal_entry"
+              sequence="5"/>
+
+    <menuitem id="menu_sap_inventory"
+              name="Inventory Entries"
+              parent="menu_sap_transactions"
+              action="action_sap_migration_inventory"
+              sequence="6"/>
+
+</odoo>

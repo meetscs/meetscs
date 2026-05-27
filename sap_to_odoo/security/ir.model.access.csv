@@ -1,0 +1,25 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sap_config,sap.config,model_sap_config,base.group_system,1,1,1,1
+access_sap_config_user,sap.config user,model_sap_config,base.group_user,1,0,0,0
+access_sap_migration_item,sap.migration.item,model_sap_migration_item,base.group_system,1,1,1,1
+access_sap_migration_item_user,sap.migration.item user,model_sap_migration_item,base.group_user,1,0,0,0
+access_sap_migration_account,sap.migration.account,model_sap_migration_account,base.group_system,1,1,1,1
+access_sap_migration_account_user,sap.migration.account user,model_sap_migration_account,base.group_user,1,0,0,0
+access_sap_migration_partner,sap.migration.partner,model_sap_migration_partner,base.group_system,1,1,1,1
+access_sap_migration_partner_user,sap.migration.partner user,model_sap_migration_partner,base.group_user,1,0,0,0
+access_sap_migration_journal,sap.migration.journal,model_sap_migration_journal,base.group_system,1,1,1,1
+access_sap_migration_journal_user,sap.migration.journal user,model_sap_migration_journal,base.group_user,1,0,0,0
+access_sap_migration_tax,sap.migration.tax,model_sap_migration_tax,base.group_system,1,1,1,1
+access_sap_migration_tax_user,sap.migration.tax user,model_sap_migration_tax,base.group_user,1,0,0,0
+access_sap_migration_sale_order,sap.migration.sale.order,model_sap_migration_sale_order,base.group_system,1,1,1,1
+access_sap_migration_sale_order_user,sap.migration.sale.order user,model_sap_migration_sale_order,base.group_user,1,0,0,0
+access_sap_migration_invoice,sap.migration.invoice,model_sap_migration_invoice,base.group_system,1,1,1,1
+access_sap_migration_invoice_user,sap.migration.invoice user,model_sap_migration_invoice,base.group_user,1,0,0,0
+access_sap_migration_purchase,sap.migration.purchase,model_sap_migration_purchase,base.group_system,1,1,1,1
+access_sap_migration_purchase_user,sap.migration.purchase user,model_sap_migration_purchase,base.group_user,1,0,0,0
+access_sap_migration_payment,sap.migration.payment,model_sap_migration_payment,base.group_system,1,1,1,1
+access_sap_migration_payment_user,sap.migration.payment user,model_sap_migration_payment,base.group_user,1,0,0,0
+access_sap_migration_journal_entry,sap.migration.journal.entry,model_sap_migration_journal_entry,base.group_system,1,1,1,1
+access_sap_migration_journal_entry_user,sap.migration.journal.entry user,model_sap_migration_journal_entry,base.group_user,1,0,0,0
+access_sap_migration_inventory,sap.migration.inventory,model_sap_migration_inventory,base.group_system,1,1,1,1
+access_sap_migration_inventory_user,sap.migration.inventory user,model_sap_migration_inventory,base.group_user,1,0,0,0
